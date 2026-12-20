@@ -1,0 +1,8 @@
+{
+  "scope": "ISO 4217 货币小数位与符号定位格式化器，区分 0 位（JPY）与 2 位（USD/CNY/EUR）辅币精度并安全拆解整数与小数部。",
+  "domain": "币种代码、最小单位金额与正负号共 36 组货币格式化验证。",
+  "mutant": [
+    "    let scale = core::currency_scale(code);",
+    "    let scale = 1;"
+  ]
+}
