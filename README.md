@@ -1,6 +1,6 @@
 # k-locale-currency
 
-K1310 · 货币显示 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1310 · 货币显示 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 ISO 4217 货币小数位与符号定位格式化器，区分 0 位（JPY）与 2 位（USD/CNY/EUR）辅币精度并安全拆解整数与小数部。
 
@@ -11,7 +11,7 @@ ISO 4217 货币小数位与符号定位格式化器，区分 0 位（JPY）与 2
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import locale_currency;`：
 
 ```sh
-k add kense-labs/k-locale-currency --version "^0.1.0"
+k add kense-labs/k-locale-currency --version "^0.1.1"
 k lock
 k audit
 ```

@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `71b065e8ee938ba3a944b0a614d9072f9b17eefe`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `626a648898922c9585203ad2d4521c0c0787e876`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为ISO 4217 货币小数位与符号定位格式化器，区分 0 位（JPY）与 2 位（USD/CNY/EUR）辅币精度并安全拆解整数与小数部。
 - [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 16 个，为假的有 8 个。
 - 输入边界为币种代码、最小单位金额与正负号共 36 组货币格式化验证。
-- 契约文件 SHA-256 为 `0e0a97a29aca16d25e0615f7a69d768ea5b0f68be54310ad93513aa0db2cad31`。
+- 契约文件 SHA-256 为 `2b023db1c022ad9ef086872e9210caffa51cccb18a93f89a0980265d5eb3d3fd`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    let scale = core::currency_scale(code);` 改为 `    let scale = 1;` 后，第 0 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    let scale = locale_currency_core::currency_scale(code);` 改为 `    let scale = 1;` 后，第 0 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
