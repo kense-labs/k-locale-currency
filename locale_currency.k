@@ -1,7 +1,7 @@
 namespace locale_currency;
 
 import std;
-import .internal.core;
+import .internal.locale_currency_core;
 
 struct MoneyView {
     ok:            bool = false,
@@ -19,7 +19,7 @@ fn currency_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn format_money(code: const u8[:], minor_units: i64) -> MoneyView {
-    let scale = core::currency_scale(code);
+    let scale = locale_currency_core::currency_scale(code);
     if scale == 0 {
         return MoneyView { ok: false, rc: 1, .. };
     }
@@ -31,6 +31,6 @@ fn format_money(code: const u8[:], minor_units: i64) -> MoneyView {
         negative:      neg,
         major:         abs_u / scale,
         minor:         abs_u % scale,
-        prefix_symbol: core::symbol_prefix(code),
+        prefix_symbol: locale_currency_core::symbol_prefix(code),
     };
 }

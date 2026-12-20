@@ -1,4 +1,4 @@
-namespace core;
+namespace locale_currency_core;
 
 fn currency_scale(code: const u8[:]) -> i64 {
     if code == "JPY" { return 1; }
