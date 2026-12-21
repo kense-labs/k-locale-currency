@@ -12,13 +12,13 @@ struct MoneyView {
     prefix_symbol: bool = true,
 }
 
-fn currency_diagnostic(rc: i64) -> const u8[:] {
+inline fn currency_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unsupported_currency_code"; }
     return "unknown_error";
 }
 
-fn format_money(code: const u8[:], minor_units: i64) -> MoneyView {
+inline fn format_money(code: const u8[:], minor_units: i64) -> MoneyView {
     let scale = locale_currency_core::currency_scale(code);
     if scale == 0 {
         return MoneyView { ok: false, rc: 1, .. };
